@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이탈리아 신혼여행 계획표</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: #ffffff;
+    color: #222;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 36px 40px 32px;
+  }
+  .table-wrap { overflow-x: auto; }
+  @media (max-width: 700px) {
+    body { padding: 20px 14px; }
+    table.cal { min-width: 780px; }
+    table.cost { min-width: 680px; }
+    table.cmp { min-width: 640px; }
+    table.ov { min-width: 600px; }
+    .cols { grid-template-columns: 1fr; }
+    td.area { width: 150px; }
+  }
+  h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: #666; margin-bottom: 4px; }
+  .legend { font-size: 13px; color: #888; margin: 10px 0 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th {
+    text-align: left; font-weight: 700; padding: 10px 12px;
+    border-bottom: 2px solid #222; background: #fafafa;
+  }
+  td { padding: 11px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top; line-height: 1.5; }
+  td.date { width: 92px; white-space: nowrap; color: #333; }
+  td.stay { width: 120px; white-space: nowrap; font-weight: 600; }
+  tr.rome td.stay { color: #9b3b2f; }
+  tr.napoli td.stay { color: #2f5f9b; }
+  tr.spa td.stay { color: #6b4f9b; }
+  tr.firenze td.stay { color: #3b7a4a; }
+  tr.flight td { background: #f6f6f6; }
+  tr.daytrip td { background: #f2f6fc; }
+  td.area { width: 204px; color: #555; }
+  .day-chip {
+    display: inline-block; border: 1px dashed #2f5f9b; border-radius: 12px;
+    padding: 1px 9px; color: #2f5f9b; font-weight: 600; background: #fff; white-space: nowrap;
+  }
+  .day-tag { font-size: 12px; color: #2f5f9b; margin-left: 4px; }
+  .note { color: #999; font-size: 13px; }
+  h2 { font-size: 18px; font-weight: 700; margin: 34px 0 10px; }
+  .map { width: 100%; height: auto; border: 1px solid #e5e5e5; border-radius: 8px; }
+  .day { border-left: 3px solid #bbb; padding: 2px 0 2px 16px; margin: 22px 0; }
+  .day.rome { border-color: #9b3b2f; }
+  .day.spa { border-color: #6b4f9b; }
+  .day.firenze { border-color: #3b7a4a; }
+  .day h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .day ul { list-style: none; }
+  .day li { font-size: 14px; line-height: 1.6; padding: 3px 0; color: #333; }
+  .day li b { color: #111; }
+  table.time { width: auto; min-width: 0; font-size: 14px; margin: 4px 0 10px; }
+  table.time td { padding: 4px 14px 4px 0; border-bottom: 1px solid #eee; }
+  table.time td:first-child { white-space: nowrap; color: #2f5f9b; font-weight: 600; }
+  table.cal { table-layout: fixed; font-size: 12.5px; margin-bottom: 18px; border: 2px solid #222; }
+  table.cal th, table.cal td { border: 1px solid #999; padding: 5px 6px; vertical-align: top; line-height: 1.45; text-align: center; background: #fff; word-break: keep-all; }
+  table.cal th { font-weight: 700; background: #f3f3f3; border-bottom: 1px solid #999; vertical-align: middle; }
+  table.cal tr.dow th { background: #cfe0f5; }
+  table.cal tr.r-date td, table.cal tr.r-date th { background: #dfe9cf; font-weight: 700; }
+  table.cal tr.r-wx td { background: #f1f1f1; color: #666; font-size: 12px; }
+  table.cal tr.r-city td { font-weight: 700; }
+  table.cal td.c-rome { background: #fbe5df; color: #9b3b2f; }
+  table.cal td.c-spa { background: #e8e1f5; color: #6b4f9b; }
+  table.cal td.c-firenze { background: #e1f0e4; color: #3b7a4a; }
+  table.cal td.c-etc { background: #f1f1f1; }
+  table.cal td.trip { outline: 2px dashed #2f5f9b; outline-offset: -4px; }
+  table.cal tr.r-main td { font-weight: 700; }
+  table.cal tr.r-detail td { text-align: left; height: 128px; color: #333; }
+  table.cal tr.r-detail .t { color: #2f5f9b; font-weight: 600; }
+  table.cal tr.r-move td { font-weight: 600; font-size: 12px; background: #fafafa; }
+  table.cal:first-of-type tr.r-detail td { height: 64px; }
+  table.cal td.empty { background: #fff !important; outline: none; }
+  table.cost { font-size: 13.5px; border: 2px solid #222; }
+  table.cost th, table.cost td { border: 1px solid #999; padding: 8px 10px; vertical-align: middle; line-height: 1.5; word-break: keep-all; }
+  table.cost th { background: #e6f5d0; text-align: center; font-weight: 700; border-bottom: 1px solid #999; }
+  table.cost td.item { text-align: center; font-weight: 600; width: 150px; }
+  table.cost td.memo { color: #666; font-size: 12.5px; }
+  table.cost td.won { text-align: right; width: 96px; color: #999; white-space: nowrap; }
+  table.cmp { table-layout: fixed; font-size: 13.5px; border: 2px solid #222; margin-bottom: 8px; }
+  table.cmp th, table.cmp td { border: 1px solid #999; padding: 8px 10px; vertical-align: top; line-height: 1.55; word-break: keep-all; }
+  table.cmp th { background: #f3f3f3; text-align: center; font-weight: 700; vertical-align: middle; border-bottom: 1px solid #999; }
+  table.cmp th.a { background: #e8e1f5; color: #6b4f9b; }
+  table.cmp th.b { background: #fbefd5; color: #8a5a00; }
+  table.cmp .t { color: #2f5f9b; font-weight: 600; }
+  .day.orv { border-color: #c98a1a; }
+  h2 { border-top: 2px solid #222; padding-top: 18px; margin-top: 44px; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 4px; }
+  .toc a { font-size: 13px; color: #2f5f9b; text-decoration: none; border: 1px solid #c9d8ee; background: #f2f6fc; border-radius: 6px; padding: 6px 12px; }
+  table.ov { font-size: 14px; border: 2px solid #222; }
+  table.ov th, table.ov td { border: 1px solid #999; padding: 9px 12px; vertical-align: middle; line-height: 1.5; word-break: keep-all; }
+  table.ov th { background: #f3f3f3; text-align: center; border-bottom: 1px solid #999; }
+  table.ov td.seg { font-weight: 700; text-align: center; width: 84px; }
+  table.ov td.seg.rome { background: #fbe5df; color: #9b3b2f; }
+  table.ov td.seg.spa { background: #e8e1f5; color: #6b4f9b; }
+  table.ov td.seg.firenze { background: #e1f0e4; color: #3b7a4a; }
+  table.ov td:nth-child(2) { white-space: nowrap; width: 170px; }
+  table.ov td:nth-child(3) { text-align: center; width: 56px; font-weight: 600; }
+  .tbd { display: inline-block; font-size: 12px; color: #b3261e; border: 1px solid #e3a6a1; border-radius: 10px; padding: 0 8px; margin-left: 4px; font-weight: 600; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .box { border: 1px solid #ccc; border-radius: 8px; padding: 14px 16px; }
+  .box h3 { font-size: 15px; margin-bottom: 8px; }
+  .box h3.second { margin-top: 14px; }
+  .box ol, .box ul { padding-left: 20px; }
+  .box li { font-size: 14px; line-height: 1.55; padding: 3px 0; }
+  h3.grp { font-size: 15px; font-weight: 700; margin: 22px 0 8px; color: #222; }
+  h3.grp span { font-weight: 400; color: #888; font-size: 13px; margin-left: 6px; }
+  details.day { margin: 8px 0; padding: 0 0 0 14px; }
+  details.day summary { cursor: pointer; font-size: 15px; font-weight: 700; padding: 8px 0; }
+  details.day ul { padding-bottom: 8px; }
+  .summary { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .chip { border: 1px solid #ddd; border-radius: 16px; padding: 5px 12px; font-size: 13px; color: #444; }
+</style>
+</head>
+<body>
+  <h1>💍 이탈리아 신혼여행 계획표</h1>
+  <p class="sub">2027.1.30 (토) ~ 2.13 (토) &nbsp;|&nbsp; 대한항공 로마 인아웃 &nbsp;|&nbsp; 13박 15일 (기내 1박 별도)</p>
+  <div class="summary">
+    <span class="chip">로마 6박</span>
+    <span class="chip">휴양 2박 (A안, B안 중 선택)</span>
+    <span class="chip">피렌체 4박</span>
+    <span class="chip">로마 1박</span>
+    <span class="chip">숙소 4곳, 이동 3번</span>
+  </div>
+  <nav class="toc">
+    <a href="#overview">1. 한눈에 보기</a>
+    <a href="#calendar">2. 달력</a>
+    <a href="#choice">3. 두 가지 안</a>
+    <a href="#cost">4. 예약과 경비</a>
+    <a href="#detail">5. 날짜별 상세</a>
+    <a href="#map">6. 지도</a>
+  </nav>
+
+  <h2 id="overview">1. 한눈에 보기</h2>
+  <div class="table-wrap">
+  <table class="ov">
+    <tr><th>구간</th><th>날짜</th><th>숙박</th><th>핵심 일정</th></tr>
+    <tr><td class="seg rome">로마</td><td>1/30 (토) ~ 2/5 (금)</td><td>6박</td><td>콜로세움, 스페인 광장과 핀초 언덕, 바티칸과 판테온, 나폴리와 폼페이 당일치기</td></tr>
+    <tr><td class="seg spa">휴양</td><td>2/5 (금) ~ 2/7 (일)</td><td>2박</td><td>A안 토스카나 온천 / B안 오르비에토와 치비타 <b class="tbd">미정</b></td></tr>
+    <tr><td class="seg firenze">피렌체</td><td>2/7 (일) ~ 2/11 (목)</td><td>4박</td><td>미켈란젤로 광장 노을, 토스카나 투어, 노을 스냅, 두오모, 더 몰 아웃렛</td></tr>
+    <tr><td class="seg rome">로마</td><td>2/11 (목) ~ 2/12 (금)</td><td>1박</td><td>쇼핑, 마지막 산책, 22:00 출국</td></tr>
+  </table>
+  </div>
+  <div class="cols">
+    <div class="box">
+      <h3>먼저 할 일</h3>
+      <ol>
+        <li>2/5 ~ 2/7 A안, B안 결정 후 해당 숙소 예약<br><span class="note">A안은 온천 호텔 겨울 영업부터 확인</span></li>
+        <li>2/8 토스카나 투어<br><span class="note">최소 4명 출발 조건</span></li>
+        <li>로마 호텔 6박 + 1박<br><span class="note">테르미니역 도보권, 무료 취소 조건</span></li>
+        <li>바티칸, 콜로세움, 나폴리와 폼페이 투어</li>
+        <li>피렌체 호텔 4박, 스냅 작가, 두오모 쿠폴라</li>
+        <li>기차표</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h3>아직 정하지 않은 것</h3>
+      <ul>
+        <li>2/5 ~ 2/7 휴양 구간: A안 온천 / B안 오르비에토</li>
+        <li>2/2 바티칸: 짧은 투어 / 성 베드로 대성당만</li>
+        <li>2/6 반나절 나들이 여부 (A안일 때)</li>
+        <li>전체 동선 지도의 바탕 이미지 교체 여부</li>
+      </ul>
+      <h3 class="second">여행 성격</h3>
+      <ul>
+        <li>미술관은 최소로, 마을과 풍경 위주</li>
+        <li>스냅은 아침 대신 노을 시간</li>
+        <li>쇼핑은 2/10과 2/11 이틀로 끝내기</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="calendar">2. 달력</h2>
+  <p class="legend">📦 투어 &nbsp; 🌿 자유 &nbsp; 🚄🚐 이동 &nbsp; 📸 스냅 &nbsp; 🛍 쇼핑 &nbsp; ✈ 항공</p>
+  <p class="legend">도시 칸 색은 그날 자는 도시 &nbsp; <span class="day-chip">점선</span> 은 숙박 도시 밖 당일치기 &nbsp; 시간은 예상이며 예약 후 확정 &nbsp; 2/5 ~ 2/7은 A안 기준</p>
+  <div class="table-wrap">
+  <table class="cal">
+      <colgroup><col style="width:68px"><col><col><col><col><col><col><col></colgroup>
+      <tr class="dow"><th>요일</th><th>일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr>
+      <tr class="r-date"><th>날짜</th><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td>1/30</td></tr>
+      <tr class="r-wx"><th>평년 기온</th><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td>로마 3~13도</td></tr>
+      <tr class="r-city"><th>도시</th><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="c-rome">인천 > 로마</td></tr>
+      <tr class="r-main"><th>주요 일정</th><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td>로마 도착</td></tr>
+      <tr class="r-detail"><th>세부 일정</th><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td><span class="t">14:05</span> 인천 출발<br><span class="t">19:35</span> 로마 도착<br><span class="t">21:00</span> 택시로 호텔</td></tr>
+      <tr class="r-move"><th>이동</th><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td>인천 > 로마</td></tr>
+  </table>
+  <table class="cal">
+      <colgroup><col style="width:68px"><col><col><col><col><col><col><col></colgroup>
+      <tr class="r-date"><th>날짜</th><td>1/31</td><td>2/1</td><td>2/2</td><td>2/3</td><td>2/4</td><td>2/5</td><td>2/6</td></tr>
+      <tr class="r-wx"><th>평년 기온</th><td>로마 3~13도</td><td>로마 3~13도</td><td>로마 3~13도</td><td>나폴리 5~14도</td><td>로마 3~13도</td><td>온천 1~10도</td><td>온천 1~10도</td></tr>
+      <tr class="r-city"><th>도시</th><td class="c-rome">로마</td><td class="c-rome">로마</td><td class="c-rome">로마</td><td class="c-rome trip">로마 > 나폴리</td><td class="c-rome">로마</td><td class="c-spa">로마 > 온천</td><td class="c-spa">토스카나 온천</td></tr>
+      <tr class="r-main"><th>주요 일정</th><td>콜로세움 투어</td><td>로마 자유일</td><td>바티칸 투어</td><td>나폴리, 폼페이 당일치기</td><td>로마 자유일</td><td>온천 이동</td><td>온천 휴양</td></tr>
+      <tr class="r-detail"><th>세부 일정</th><td><span class="t">09:00</span> 콜로세움<br>포로 로마노<br>팔라티노 언덕<br><span class="t">14:00</span> 캄피돌리오 언덕<br><span class="t">19:00</span> 트레비 분수 야경</td><td><span class="t">11:00</span> 스페인 광장<br>콘도티 거리 구경<br><span class="t">14:00</span> 포폴로 광장<br>보르게세 공원<br><span class="t">17:00</span> 핀초 언덕 노을</td><td><span class="t">08:30</span> 바티칸 박물관<br>시스티나 성당<br>성 베드로 대성당<br><span class="t">14:30</span> 천사의 성<br>나보나 광장, 판테온<br><span class="t">19:00</span> 트라스테베레 저녁</td><td><span class="t">07:30</span> 로마 출발<br><span class="t">10:00</span> 폼페이 유적<br><span class="t">14:15</span> 나폴리 피자<br><span class="t">15:00</span> 구시가지 산책<br><span class="t">20:30</span> 로마 도착</td><td>늦잠, 쉬기<br>선택: 보르게세 미술관<br>선택: 오스티아 안티카<br>저녁 짐 정리</td><td><span class="t">10:30</span> 로마 출발 (기차)<br><span class="t">12:00</span> 키우시역 픽업<br><span class="t">13:00</span> 호텔 체크인<br><span class="t">15:00</span> 온천</td><td>온천, 휴식<br>선택: 스파 마사지<br>선택: 피엔차나 몬테풀차노 반나절 (호텔 차량)</td></tr>
+      <tr class="r-move"><th>이동</th><td>로마 시내</td><td>로마 시내</td><td>로마 시내</td><td>로마 > 나폴리 > 로마</td><td>로마 시내</td><td>로마 > 키우시 > 호텔</td><td>이동 없음 (나들이는 선택)</td></tr>
+  </table>
+  <table class="cal">
+      <colgroup><col style="width:68px"><col><col><col><col><col><col><col></colgroup>
+      <tr class="r-date"><th>날짜</th><td>2/7</td><td>2/8</td><td>2/9</td><td>2/10</td><td>2/11</td><td>2/12</td><td>2/13</td></tr>
+      <tr class="r-wx"><th>평년 기온</th><td>피렌체 2~12도</td><td>피렌체 2~12도</td><td>피렌체 2~12도</td><td>피렌체 2~12도</td><td>로마 3~13도</td><td>로마 3~13도</td><td> </td></tr>
+      <tr class="r-city"><th>도시</th><td class="c-firenze">온천 > 피렌체</td><td class="c-firenze trip">피렌체 > 시에나</td><td class="c-firenze">피렌체</td><td class="c-firenze">피렌체</td><td class="c-rome">피렌체 > 로마</td><td class="c-rome">로마 > 인천</td><td class="c-etc">인천</td></tr>
+      <tr class="r-main"><th>주요 일정</th><td>피렌체 이동, 노을</td><td>토스카나 투어</td><td>골목 산책, 노을 스냅</td><td>두오모, 더 몰 쇼핑</td><td>로마 쇼핑</td><td>로마 산책, 출국</td><td>한국 도착</td></tr>
+      <tr class="r-detail"><th>세부 일정</th><td><span class="t">12:00</span> 호텔 출발 (차량)<br><span class="t">14:00</span> 피렌체 도착<br><span class="t">15:00</span> 시뇨리아 광장<br>베키오 다리<br><span class="t">17:00</span> 미켈란젤로 광장 노을</td><td><span class="t">08:30</span> 투어 출발<br>시에나<br>와이너리 점심<br>산지미냐노<br><span class="t">16:00</span> 피렌체 도착</td><td>늦은 아침<br><span class="t">11:30</span> 골목 산책<br><span class="t">13:00</span> 중앙시장 점심<br>가죽 시장<br><span class="t">14:30</span> 숙소에서 준비<br><span class="t">15:45</span> 노을 스냅 촬영</td><td><span class="t">10:00</span> 두오모 쿠폴라<br>세례당, 대성당<br><span class="t">12:30</span> 더 몰 아웃렛<br><span class="t">18:30</span> 피렌체 복귀</td><td><span class="t">10:00</span> 피렌체 출발 (기차)<br><span class="t">11:30</span> 로마 도착, 짐 맡기기<br><span class="t">13:00</span> 콘도티, 코르소 거리<br>리나센테 백화점</td><td>늦은 아침, 체크아웃<br><span class="t">11:00</span> 트레비 분수, 판테온 산책<br><span class="t">13:00</span> 마지막 점심<br><span class="t">17:00</span> 호텔 출발<br><span class="t">18:00</span> 공항, 택스 리펀드<br><span class="t">22:00</span> 로마 출발</td><td><span class="t">17:25</span> 인천 도착</td></tr>
+      <tr class="r-move"><th>이동</th><td>온천 호텔 > 피렌체</td><td>피렌체 > 시에나 > 피렌체</td><td>피렌체 시내</td><td>피렌체 > 더 몰 > 피렌체</td><td>피렌체 > 로마</td><td>로마 > 인천</td><td></td></tr>
+  </table>
+  </div>
+  <h2 id="choice">3. 2/5 ~ 2/7 두 가지 안</h2>
+  <p class="legend">로마와 피렌체 사이 2박을 어디서 보낼지 비교. 달력은 A안 기준. 나머지 날짜는 두 안이 같음</p>
+  <div class="table-wrap">
+  <table class="cmp">
+    <colgroup><col style="width:86px"><col><col></colgroup>
+    <tr><th></th><th class="a">A안. 토스카나 온천 2박</th><th class="b">B안. 오르비에토 2박 + 치비타</th></tr>
+    <tr><th>한 줄 요약</th><td>아무것도 안 하고 쉬는 2박</td><td>절벽 위 중세 소도시에서 느리게 걷는 2박</td></tr>
+    <tr><th>2/5 (금)</th>
+      <td><span class="t">10:30</span> 로마 출발 (기차 약 1시간 30분)<br><span class="t">12:00</span> 키우시역, 호텔 픽업<br><span class="t">13:00</span> 체크인<br><span class="t">15:00</span> 온천</td>
+      <td><span class="t">10:30</span> 로마 출발 (기차 약 1시간 10분)<br><span class="t">11:45</span> 오르비에토역, 푸니쿨라로 마을 올라가기<br><span class="t">13:00</span> 점심 (트러플 파스타)<br><span class="t">14:30</span> 대성당, 골목 산책<br><span class="t">17:00</span> 절벽 산책로 노을, 저녁 와인 바</td></tr>
+    <tr><th>2/6 (토)</th>
+      <td>온천, 휴식<br>선택: 스파 마사지<br>선택: 피엔차나 몬테풀차노 반나절 (호텔 차량)</td>
+      <td><span class="t">09:00</span> 택시로 치비타 디 바뇨레조 (약 30분)<br><span class="t">09:30</span> 긴 다리 건너 언덕 마을 산책<br><span class="t">12:30</span> 오르비에토 복귀, 점심<br><span class="t">15:00</span> 지하 도시 투어 (약 1시간)<br>산 파트리치오 우물, 카페에서 쉬기</td></tr>
+    <tr><th>2/7 (일)</th>
+      <td><span class="t">12:00</span> 호텔 출발 (차량 약 1시간 30분)<br><span class="t">14:00</span> 피렌체 도착<br><span class="t">15:00</span> 시뇨리아 광장, 베키오 다리<br><span class="t">17:00</span> 미켈란젤로 광장 노을</td>
+      <td><span class="t">11:00</span> 체크아웃<br><span class="t">12:00</span> 오르비에토 출발 (기차 약 2시간 10분)<br><span class="t">14:30</span> 피렌체 도착<br><span class="t">15:30</span> 시뇨리아 광장, 베키오 다리<br><span class="t">17:00</span> 미켈란젤로 광장 노을</td></tr>
+    <tr><th>이동</th><td>기차 1번 + 호텔 차량 2번</td><td>기차 2번 + 치비타 왕복 택시</td></tr>
+    <tr><th>숙소</th><td>온천 리조트. 비싼 편</td><td>마을 안 호텔. 저렴한 편</td></tr>
+    <tr><th>예약할 것</th><td>온천 호텔, 픽업 차량, 피렌체행 차량</td><td>오르비에토 호텔, 치비타 택시, 지하 도시 투어, 기차 2구간</td></tr>
+    <tr><th>좋은 점</th><td>완전히 쉬는 날이 생김<br>날씨와 상관없음<br>앞뒤 빡빡한 일정 사이의 회복 구간</td><td>미술관 없이 마을 자체가 볼거리<br>기차 노선 위라 이동이 단순함<br>치비타의 겨울 아침 안개<br>블랙 트러플 철</td></tr>
+    <tr><th>감안할 점</th><td>겨울 휴업 여부 확인 필요<br>온천 말고는 할 게 적음<br>차량 비용</td><td>쉬는 날이 아니라 걷는 날<br>비 오면 치비타가 아쉬움<br>2월에는 쉬는 식당이 있음<br>치비타는 버스가 드물어 택시 필요</td></tr>
+    <tr><th>맞는 경우</th><td>여행 중간에 푹 쉬고 싶을 때</td><td>예쁜 소도시를 하나 더 보고 싶을 때</td></tr>
+  </table>
+  </div>
+  <details class="day orv">
+    <summary>B안 상세. 오르비에토</summary>
+    <ul>
+      <li><b>어떤 곳</b>: 응회암 절벽 위에 솟은 중세 도시. 움브리아 지역. 걸어서 반나절이면 한 바퀴</li>
+      <li><b>가는 법</b>: 로마 테르미니에서 기차 약 1시간 10분. 역 앞 푸니쿨라로 언덕 위 마을까지 몇 분</li>
+      <li><b>대성당</b>: 금빛 모자이크로 덮인 정면이 유명. 내부 산 브리치오 예배당의 벽화</li>
+      <li><b>지하 도시</b>: 무른 돌을 파서 만든 중세의 지하 공간. 가이드 투어로만 입장, 약 1시간. 비 오는 날에도 가능</li>
+      <li><b>산 파트리치오 우물</b>: 이중 나선 계단으로 내려가는 깊이 약 50m의 우물</li>
+      <li><b>절벽 산책로</b>: 마을 가장자리를 따라 움브리아 평원이 보이는 길. 노을 시간 추천</li>
+      <li><b>먹을 것</b>: 겨울 블랙 트러플 파스타, 멧돼지 요리, 오르비에토 화이트 와인</li>
+      <li><b>피렌체로</b>: 직행 기차 약 2시간 10분. 2시간에 한 대쯤이라 시간표 확인 필요</li>
+    </ul>
+  </details>
+  <details class="day orv">
+    <summary>B안 상세. 치비타 디 바뇨레조</summary>
+    <ul>
+      <li><b>어떤 곳</b>: 침식으로 깎여 나가는 언덕 꼭대기에 남은 작은 마을. 긴 보행자 다리로만 들어감</li>
+      <li><b>가는 법</b>: 오르비에토에서 택시나 기사 차량으로 약 30분. 버스는 드물고 일요일에는 운행하지 않는 경우가 많음</li>
+      <li><b>입장료</b>: 약 5유로. 다리 입구에서 냄</li>
+      <li><b>소요</b>: 다리 왕복과 마을 산책 1시간 30분~2시간. 마을은 10분이면 끝에서 끝</li>
+      <li><b>겨울 아침</b>: 운이 좋으면 계곡에 안개가 깔려 마을이 구름 위에 뜬 것처럼 보임. 아침 일찍 추천</li>
+      <li><b>주의</b>: 다리가 오르막이고 바람이 셈. 비 오는 날은 미끄러움</li>
+    </ul>
+  </details>
+  <h2 id="cost">4. 예약과 경비</h2>
+  <p class="legend">A안 (온천) 기준. 경비 칸은 예약하면서 채우기 &nbsp; 참고 예시는 다른 여행자의 과거 금액. 인원 기준과 시기가 달라 실제와 다를 수 있음</p>
+  <div class="table-wrap">
+  <table class="cost">
+    <tr><th></th><th>항목</th><th>상세항목</th><th>예약처, 메모</th><th>경비</th></tr>
+    <tr><th rowspan="1">비행기표</th><td class="item">비행기 티켓</td><td>인천 ↔ 로마 (대한항공)<br>가는 편 1/30 14:05 → 19:35<br>오는 편 2/12 22:00 → 2/13 17:25</td><td class="memo"></td><td class="won">미정</td></tr>
+    <tr><th rowspan="4">숙박</th><td class="item">로마 호텔</td><td>6박 (1/30 ~ 2/5)</td><td class="memo">테르미니역 도보권. 무료 취소 조건 추천</td><td class="won">미정</td></tr>
+    <tr><td class="item">토스카나 온천 호텔</td><td>2박 (2/5 ~ 2/7)</td><td class="memo">겨울 영업 확인. 키우시역 픽업 포함 여부</td><td class="won">미정</td></tr>
+    <tr><td class="item">피렌체 호텔</td><td>4박 (2/7 ~ 2/11)</td><td class="memo"></td><td class="won">미정</td></tr>
+    <tr><td class="item">로마 호텔</td><td>1박 (2/11 ~ 2/12)</td><td class="memo">첫 호텔과 같은 곳이면 짐 보관 편함. 도시세는 현장에서 따로 냄</td><td class="won">미정</td></tr>
+    <tr><th rowspan="3">기차</th><td class="item">로마 → 키우시</td><td>2/5 (금) 약 1시간 30분</td><td class="memo">트렌이탈리아</td><td class="won">미정</td></tr>
+    <tr><td class="item">피렌체 → 로마</td><td>2/11 (목) 약 1시간 30분</td><td class="memo">이딸로 또는 트렌이탈리아</td><td class="won">미정</td></tr>
+    <tr><td class="item">로마 ↔ 나폴리</td><td>2/3 (수) 왕복</td><td class="memo">투어에 포함되지 않으면 따로 예매. 참고 예시 103,191원</td><td class="won">미정</td></tr>
+    <tr><th rowspan="3">차량</th><td class="item">공항 택시</td><td>1/30 공항 → 호텔, 2/12 호텔 → 공항</td><td class="memo">정액 55유로 (2024년 기준), 현장 결제</td><td class="won">미정</td></tr>
+    <tr><td class="item">온천 → 피렌체</td><td>2/7 (일) 약 1시간 30분</td><td class="memo">호텔 차량 요금 확인</td><td class="won">미정</td></tr>
+    <tr><td class="item">반나절 나들이 (선택)</td><td>2/6 피엔차나 몬테풀차노</td><td class="memo">호텔 차량 요금 확인</td><td class="won">미정</td></tr>
+    <tr><th rowspan="4">투어</th><td class="item">콜로세움 투어</td><td>1/31 (일) 반나절</td><td class="memo"></td><td class="won">미정</td></tr>
+    <tr><td class="item">바티칸 투어</td><td>2/2 (화) 오전</td><td class="memo">참고 예시 65,000원</td><td class="won">미정</td></tr>
+    <tr><td class="item">나폴리, 폼페이 투어</td><td>2/3 (수) 당일 기차 여행</td><td class="memo">참고 예시 130,000원 (기차 별도)</td><td class="won">미정</td></tr>
+    <tr><td class="item">토스카나 투어</td><td>2/8 (월) 7시간 30분, 한국어</td><td class="memo">최소 4명 출발</td><td class="won">미정</td></tr>
+    <tr><th rowspan="3">입장, 촬영</th><td class="item">두오모 쿠폴라</td><td>2/10 (수) 10:00</td><td class="memo">시간 지정 예약, 브루넬레스키 패스</td><td class="won">미정</td></tr>
+    <tr><td class="item">스냅 촬영</td><td>2/9 (화) 15:45 노을</td><td class="memo">작가 예약, 날짜 변경 조건 확인</td><td class="won">미정</td></tr>
+    <tr><td class="item">더 몰 셔틀버스</td><td>2/10 (수) 왕복</td><td class="memo"></td><td class="won">미정</td></tr>
+    <tr class="sum"><th colspan="4">합계</th><td class="won">미정</td></tr>
+  </table>
+  </div>
+  <h2 id="detail">5. 날짜별 상세</h2>
+  <p class="legend">날짜를 누르면 펼쳐짐 &nbsp; 운영 시간, 요금, 열차 시각은 일반 정보 기준이라 예약 전에 확인 필요</p>
+  <h3 class="grp">로마 <span>1/30 ~ 2/4</span></h3>
+  <details class="day rome">
+    <summary>1/30 (토) 로마 도착</summary>
+    <ul>
+      <li><b>도착</b>: 19:35 피우미치노 공항. 입국 심사와 짐 찾기 후 21시쯤 공항 출발 예상</li>
+      <li><b>택시 (추천)</b>: 성벽 안쪽 숙소까지 정액 55유로 (2024년 기준). 호텔 문 앞까지 40~50분</li>
+      <li><b>기차</b>: 레오나르도 익스프레스 1인 14유로, 테르미니역까지 32분</li>
+      <li><b>주의</b>: 정액 요금은 공식 흰색 택시만 해당. 호객하는 사람은 따라가지 않기</li>
+      <li><b>저녁</b>: 숙소 근처에서 가볍게. 다음 날 오전 투어 대비해 일찍 쉬기</li>
+    </ul>
+  </details>
+  <details class="day rome">
+    <summary>1/31 (일) 콜로세움, 포로 로마노</summary>
+    <ul>
+      <li><b>콜로세움</b>: 고대 로마 원형 경기장. 통합권으로 포로 로마노와 팔라티노 언덕까지 입장</li>
+      <li><b>포로 로마노</b>: 고대 로마의 정치와 상업 중심지. 개선문, 신전 기둥, 원로원 터</li>
+      <li><b>팔라티노 언덕</b>: 황제 궁전 터. 포로 로마노가 내려다보이는 전망</li>
+      <li><b>소요</b>: 가이드 투어 약 3시간. 돌길이 많아 편한 신발 필수</li>
+      <li><b>오후</b>: 캄피돌리오 언덕 (미켈란젤로가 설계한 광장, 포로 로마노 전망)</li>
+      <li><b>저녁</b>: 트레비 분수. 밤 조명이 켜진 모습이 가장 예쁨. 근처 젤라토</li>
+    </ul>
+  </details>
+  <details class="day rome">
+    <summary>2/1 (월) 스페인 광장, 보르게세 공원</summary>
+    <ul>
+      <li><b>스페인 광장</b>: 스페인 계단과 배 모양 분수. 계단에 앉는 것은 금지</li>
+      <li><b>콘도티 거리</b>: 명품 거리. 이날은 구경만, 쇼핑은 2/11</li>
+      <li><b>포폴로 광장</b>: 쌍둥이 성당과 오벨리스크</li>
+      <li><b>핀초 언덕</b>: 포폴로 광장 위 전망대. 로마 시내와 성 베드로 대성당 돔이 보이는 노을 명소 (해 지는 시간 17시 20분쯤)</li>
+      <li><b>보르게세 공원</b>: 핀초 언덕과 이어진 큰 공원. 산책이나 자전거 대여</li>
+      <li><b>참고</b>: 보르게세 미술관은 월요일 휴관</li>
+    </ul>
+  </details>
+  <details class="day rome">
+    <summary>2/2 (화) 바티칸, 판테온</summary>
+    <ul>
+      <li><b>바티칸 박물관</b>: 라파엘로의 방 (아테네 학당), 지도의 방, 고대 조각 (라오콘)</li>
+      <li><b>시스티나 성당</b>: 미켈란젤로의 천지창조와 최후의 심판. 사진 촬영과 대화 금지</li>
+      <li><b>성 베드로 대성당</b>: 미켈란젤로의 피에타, 베르니니의 청동 제단. 돔 전망대는 선택</li>
+      <li><b>복장</b>: 어깨와 무릎을 가리는 옷. 겨울이라 문제없음</li>
+      <li><b>소요</b>: 투어 3~4시간. 많이 걷는 날</li>
+      <li><b>오후 산책</b>: 천사의 성 (다리 위 천사 조각) → 나보나 광장 (베르니니의 분수 3개) → 판테온 (돔 천장의 구멍, 입장료 약 5유로)</li>
+      <li><b>저녁</b>: 트라스테베레. 강 건너 골목 식당가. 카르보나라와 카초 에 페페의 본고장</li>
+      <li><b>참고</b>: 힘들면 산책은 판테온까지만 하고 택시로 이동</li>
+    </ul>
+  </details>
+  <details class="day rome">
+    <summary>2/3 (수) 나폴리, 폼페이 당일치기</summary>
+    <table class="time">
+      <tr><td>07:30</td><td>로마 테르미니 출발 (고속열차 약 1시간 10분)</td></tr>
+      <tr><td>08:40</td><td>나폴리 도착, 폼페이행 전철 환승 (약 40분)</td></tr>
+      <tr><td>10:00 ~ 13:00</td><td>폼페이 유적 가이드 투어</td></tr>
+      <tr><td>14:15</td><td>나폴리 복귀, 늦은 점심 피자</td></tr>
+      <tr><td>15:00 ~ 18:00</td><td>나폴리 구시가지 산책</td></tr>
+      <tr><td>18:30 ~ 19:00</td><td>나폴리 출발</td></tr>
+      <tr><td>20:00 ~ 20:30</td><td>로마 도착</td></tr>
+    </table>
+    <ul>
+      <li><b>폼페이</b>: 서기 79년 베수비오 화산 폭발로 묻힌 로마 도시. 포룸 (광장), 목욕탕, 원형극장, 벽화가 남은 저택, 화산재에 묻힌 사람들의 석고상</li>
+      <li><b>폼페이 주의</b>: 겨울은 17시쯤 폐장, 입장 마감은 그보다 1시간 30분쯤 전. 지붕이 거의 없어 비 오면 우비 필요</li>
+      <li><b>나폴리 피자</b>: 피자의 원조. 마르게리타와 마리나라가 기본, 한 판 6~8유로쯤. 유명한 집은 줄이 김</li>
+      <li><b>스파카나폴리</b>: 구시가지를 일직선으로 가르는 좁은 골목. 빨래 걸린 건물, 스쿠터, 길거리 음식. 구시가지 전체가 유네스코 세계유산</li>
+      <li><b>산 그레고리오 아르메노 거리</b>: 크리스마스 인형 공방 골목. 겨울에도 영업</li>
+      <li><b>제수 누오보 성당, 산타 키아라 수도원</b>: 골목 초입. 수도원의 타일 장식 회랑</li>
+      <li><b>산세베로 예배당 (선택)</b>: 베일 쓴 그리스도 조각상. 예약 필수, 30~40분</li>
+      <li><b>간식</b>: 스폴리아텔라 (조개 모양 페이스트리), 바바 (럼 케이크), 에스프레소</li>
+      <li><b>하루에 못 넣는 것</b>: 고고학박물관, 베수비오 화산, 아말피, 카프리, 바닷가 쪽 (플레비시토 광장, 달걀성)</li>
+      <li><b>안전</b>: 소매치기 많음. 휴대폰은 손에 들고 다니지 않기, 가방은 앞으로. 해 진 뒤 (17시 20분쯤)에는 큰길로 역까지 이동</li>
+      <li><b>패키지 선택</b>: 고속열차 상품. 버스 상품은 편도 3시간이라 현지 시간이 2~3시간 줄어듦. 나폴리 자유 시간 2시간 이상인지 확인</li>
+    </ul>
+  </details>
+  <details class="day rome">
+    <summary>2/4 (목) 로마 자유일</summary>
+    <ul>
+      <li><b>기본</b>: 늦잠과 휴식. 전날 12시간 일정의 회복일</li>
+      <li><b>선택 1, 보르게세 미술관</b>: 베르니니의 조각 (아폴론과 다프네), 카라바조 회화. 2시간 관람제, 예약 필수</li>
+      <li><b>선택 2, 오스티아 안티카</b>: 고대 로마의 항구 도시 유적. 전철로 약 30분, 반나절</li>
+      <li><b>준비</b>: 다음 날 이동 대비해 짐 정리</li>
+    </ul>
+  </details>
+  <h3 class="grp">휴양 구간 (A안 온천 기준) <span>2/5 ~ 2/6</span></h3>
+  <details class="day spa">
+    <summary>2/5 (금) 로마 → 토스카나 온천</summary>
+    <ul>
+      <li><b>이동</b>: 로마 테르미니 → 키우시역 기차 약 1시간 30분. 역에서 호텔 픽업 차량</li>
+      <li><b>오후</b>: 체크인 후 온천</li>
+      <li><b>확인할 것</b>: 2/5~2/7 겨울 영업 여부, 픽업 시간, 수영복과 슬리퍼 지참 여부</li>
+    </ul>
+  </details>
+  <details class="day spa">
+    <summary>2/6 (토) 온천 휴양</summary>
+    <ul>
+      <li><b>기본</b>: 온천과 휴식만 하는 날</li>
+      <li><b>선택 1, 스파 마사지</b>: 호텔 스파 사전 예약</li>
+      <li><b>선택 2, 반나절 나들이</b>: 심심하면 호텔 차량으로 피엔차나 몬테풀차노. 둘 중 한 곳만, 3~4시간</li>
+      <li><b>피엔차</b>: 르네상스 시대에 설계된 작은 언덕 마을. 발도르차 평원 전망, 페코리노 치즈 가게</li>
+      <li><b>몬테풀차노</b>: 와인으로 유명한 언덕 마을. 지하 와인 저장고 구경과 시음</li>
+      <li><b>확인할 것</b>: 호텔 차량 예약 가능 여부와 요금. 겨울에는 문 닫은 식당이 많아 점심 장소 미리 정하기</li>
+      <li><b>참고</b>: 겨울 야외 온천은 김이 올라 분위기가 좋음. 해 진 뒤가 특히 좋음</li>
+    </ul>
+  </details>
+  <h3 class="grp">피렌체 <span>2/7 ~ 2/10</span></h3>
+  <details class="day firenze">
+    <summary>2/7 (일) 온천 → 피렌체</summary>
+    <ul>
+      <li><b>이동</b>: 픽업 차량 약 1시간 30분. 노을을 보려면 점심 무렵 출발</li>
+      <li><b>시뇨리아 광장</b>: 베키오 궁전과 야외 조각 회랑. 다비드상 복제품</li>
+      <li><b>베키오 다리</b>: 다리 위에 보석 가게가 늘어선 피렌체의 상징</li>
+      <li><b>미켈란젤로 광장</b>: 피렌체 전경이 한눈에 보이는 언덕. 노을 명소 (해 지는 시간 17시 30분쯤). 걸어서 오르막 20분, 또는 택시</li>
+      <li><b>참고</b>: 2월 첫 일요일은 국립 미술관 무료 입장일이라 우피치 주변이 붐빔</li>
+    </ul>
+  </details>
+  <details class="day firenze">
+    <summary>2/8 (월) 토스카나 투어</summary>
+    <ul>
+      <li><b>시에나</b>: 부채꼴 모양의 캄포 광장, 흑백 줄무늬 대성당, 중세 골목. 머무는 시간 1시간 30분~2시간</li>
+      <li><b>와이너리</b>: 키안티 와인 시음과 점심</li>
+      <li><b>산지미냐노</b>: 중세 탑이 솟은 언덕 마을. 젤라토로 유명</li>
+      <li><b>조건</b>: 한국어 투어, 7시간 30분, 최소 4명 출발</li>
+      <li><b>취소될 때</b>: 피렌체 버스터미널에서 직행버스로 시에나 당일치기 (약 1시간 15분)</li>
+    </ul>
+  </details>
+  <details class="day firenze">
+    <summary>2/9 (화) 골목 산책, 노을 스냅</summary>
+    <ul>
+      <li><b>오전</b>: 늦게 일어나 천천히 시작. 전날 투어의 피로 풀기</li>
+      <li><b>골목 산책</b>: 레푸블리카 광장, 단테의 집 주변 골목, 산타 마리아 노벨라 약국 (수도원에서 시작한 향수와 화장품 가게)</li>
+      <li><b>점심</b>: 중앙시장 2층 푸드코트</li>
+      <li><b>가죽 시장</b>: 산 로렌초 성당 옆 노점. 흥정 가능. 점심 후 가볍게 구경</li>
+      <li><b>준비</b>: 14시 30분쯤 숙소로 돌아와 옷과 머리 준비</li>
+      <li><b>노을 스냅 촬영</b>: 15시 45분쯤부터 1시간 30분~2시간. 해 지는 시간은 17시 35분쯤. 시뇨리아 광장, 베키오 다리, 아르노 강변. 작가 사전 예약</li>
+      <li><b>비 올 때</b>: 다음 날 2/10 오후로 미루고 더 몰은 오전으로 당기기. 예약할 때 날짜 변경 조건 확인</li>
+      <li><b>참고</b>: 아침 촬영보다 사람이 많음. 대신 늦게 일어나도 되고 빛이 따뜻함. 미술관은 일정에서 뺌</li>
+    </ul>
+  </details>
+  <details class="day firenze">
+    <summary>2/10 (수) 두오모, 더 몰 아웃렛</summary>
+    <ul>
+      <li><b>두오모 쿠폴라 (돔 전망대)</b>: 계단 463개, 약 1시간. 시간 지정 예약, 브루넬레스키 패스에만 포함</li>
+      <li><b>세례당, 대성당</b>: 쿠폴라에서 내려와 이어서 관람. 대성당 내부는 무료, 줄이 김</li>
+      <li><b>조토의 종탑, 두오모 박물관 (선택)</b>: 종탑은 계단 414개. 쿠폴라와 둘 다 오르면 힘드니 하나만 고르기</li>
+      <li><b>더 몰 아웃렛</b>: 피렌체에서 셔틀버스로 약 50분. 구찌, 프라다 등 명품 아웃렛. 12시 30분쯤 출발, 18시 30분쯤 복귀</li>
+      <li><b>참고</b>: 택스 리펀드 서류는 매장에서 받아 2/12 공항에서 처리</li>
+    </ul>
+  </details>
+  <h3 class="grp">로마, 귀국 <span>2/11 ~ 2/12</span></h3>
+  <details class="day rome">
+    <summary>2/11 (목) 피렌체 → 로마, 쇼핑</summary>
+    <ul>
+      <li><b>이동</b>: 고속열차 약 1시간 30분. 테르미니역 도착 후 호텔에 짐 맡기기</li>
+      <li><b>콘도티 거리</b>: 명품 브랜드 본점 거리</li>
+      <li><b>코르소 거리</b>: 중저가 브랜드와 편집숍</li>
+      <li><b>리나센테 백화점</b>: 한곳에서 택스 리펀드 처리. 옥상 테라스 전망</li>
+      <li><b>참고</b>: 쇼핑은 이날 하루에 끝내기. 2/10 더 몰에서 많이 샀다면 이날은 구경 위주로</li>
+    </ul>
+  </details>
+  <details class="day">
+    <summary>2/12 (금) 로마 산책, 귀국</summary>
+    <ul>
+      <li><b>오전</b>: 늦게 일어나 체크아웃. 짐은 호텔에 보관</li>
+      <li><b>산책</b>: 트레비 분수에서 동전 던지기, 판테온 근처 카페. 쇼핑은 전날 끝내고 이날은 쉬엄쉬엄</li>
+      <li><b>점심</b>: 마지막 로마 식사. 여유 있게</li>
+      <li><b>17시</b>: 호텔에서 짐 찾아 택시로 공항</li>
+      <li><b>18시</b>: 공항 도착. 택스 리펀드는 줄이 길 수 있어 여유 두기. 물건은 위탁 수하물로 부치기 전에 확인받기</li>
+      <li><b>22:00</b>: 로마 출발, 2/13 (토) 17:25 인천 도착</li>
+    </ul>
+  </details>
+  <h2 id="map">6. 지도</h2>
+  <h3 class="grp">전체 동선</h3>
+  <img class="map" src="images/route-map-italy.png" alt="이탈리아 지도 위 신혼여행 동선">
+  <h3 class="grp">이동 순서</h3>
+  <img class="map" src="images/route-map.svg" alt="이탈리아 신혼여행 이동 순서">
+</body>
+</html>
