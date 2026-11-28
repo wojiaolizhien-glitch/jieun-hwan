@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>이탈리아 일정표</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: #ffffff;
+    color: #222;
+    width: 900px;
+    padding: 36px 40px 32px;
+  }
+  h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+  .sub { font-size: 14px; color: #666; margin-bottom: 4px; }
+  .legend { font-size: 13px; color: #888; margin: 10px 0 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th {
+    text-align: left; font-weight: 700; padding: 10px 12px;
+    border-bottom: 2px solid #222; background: #fafafa;
+  }
+  td { padding: 11px 12px; border-bottom: 1px solid #e5e5e5; vertical-align: top; line-height: 1.5; }
+  td.date { width: 92px; white-space: nowrap; color: #333; }
+  td.stay { width: 120px; white-space: nowrap; font-weight: 600; }
+  tr.rome td.stay { color: #9b3b2f; }
+  tr.napoli td.stay { color: #2f5f9b; }
+  tr.spa td.stay { color: #6b4f9b; }
+  tr.firenze td.stay { color: #3b7a4a; }
+  tr.flight td { background: #f6f6f6; }
+  tr.daytrip td { background: #f2f6fc; }
+  .note { color: #999; font-size: 13px; }
+  .summary { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+  .chip { border: 1px solid #ddd; border-radius: 16px; padding: 5px 12px; font-size: 13px; color: #444; }
+</style>
+</head>
+<body>
+  <h1>💍 이탈리아 신혼여행 일정</h1>
+  <p class="sub">2027.1.30 (토) ~ 2.13 (토) &nbsp;|&nbsp; 대한항공 로마 인아웃 &nbsp;|&nbsp; 13박</p>
+  <p class="legend">📦 투어 &nbsp; 🌿 자유 &nbsp; 🚄🚐 이동</p>
+  <table>
+    <thead>
+      <tr><th>날짜</th><th>숙박</th><th>일정</th></tr>
+    </thead>
+    <tbody>
+      <tr class="rome flight"><td class="date">1/30 (토)</td><td class="stay">로마</td><td>✈ 14:05 인천 출발 → 19:35 로마 도착, 택시로 호텔</td></tr>
+      <tr class="rome"><td class="date">1/31 (일)</td><td class="stay">로마</td><td>📦 콜로세움, 포로 로마노 가이드 투어 (반나절), 저녁 트레비 분수</td></tr>
+      <tr class="rome"><td class="date">2/1 (월)</td><td class="stay">로마</td><td>🌿 자유일 (판테온, 나보나 광장, 트라스테베레)</td></tr>
+      <tr class="rome"><td class="date">2/2 (화)</td><td class="stay">로마</td><td>📦 바티칸 박물관, 시스티나 성당, 성 베드로 대성당</td></tr>
+      <tr class="rome daytrip"><td class="date">2/3 (수)</td><td class="stay">로마</td><td>📦 <b>나폴리 당일치기</b>: 폼페이 가이드 투어 → 나폴리 피자, 구시가지 산책<br><span class="note">로마 출발 패키지 (고속열차 상품 추천, 약 12시간)</span></td></tr>
+      <tr class="rome"><td class="date">2/4 (목)</td><td class="stay">로마</td><td>🌿 자유일 (늦잠, 쉬기, 원하면 오스티아 안티카 반나절)</td></tr>
+      <tr class="spa"><td class="date">2/5 (금)</td><td class="stay">토스카나 온천</td><td>🚄 로마 → 키우시 (약 1시간 30분) → 호텔 픽업, 오후 온천</td></tr>
+      <tr class="spa"><td class="date">2/6 (토)</td><td class="stay">토스카나 온천</td><td>🌿 온천 휴양 자유일</td></tr>
+      <tr class="firenze"><td class="date">2/7 (일)</td><td class="stay">피렌체</td><td>🚐 픽업 차량으로 피렌체 (약 1시간 30분), 쉬기</td></tr>
+      <tr class="firenze"><td class="date">2/8 (월)</td><td class="stay">피렌체</td><td>📦 토스카나 투어: 시에나, 와이너리, 산지미냐노 (한국어, 7시간 30분)<br><span class="note">최소 4명 출발</span></td></tr>
+      <tr class="firenze"><td class="date">2/9 (화)</td><td class="stay">피렌체</td><td>📦 피렌체 시내 투어 (두오모, 우피치), 미켈란젤로 광장 노을</td></tr>
+      <tr class="firenze"><td class="date">2/10 (수)</td><td class="stay">피렌체</td><td>🛍 더 몰 아웃렛, 가죽 시장</td></tr>
+      <tr class="rome"><td class="date">2/11 (목)</td><td class="stay">로마</td><td>🚄 피렌체 → 로마 (1시간 30분), 🛍 메인 쇼핑 (콘도티, 코르소, 리나센테)</td></tr>
+      <tr class="flight"><td class="date">2/12 (금)</td><td class="stay">기내</td><td>🌿 쇼핑 마무리, 18시 공항, 택스 리펀드, ✈ 22:00 로마 출발</td></tr>
+      <tr class="flight"><td class="date">2/13 (토)</td><td class="stay"></td><td>✈ 17:25 인천 도착</td></tr>
+    </tbody>
+  </table>
+  <div class="summary">
+    <span class="chip">로마 7박 (6박 + 1박)</span>
+    <span class="chip">토스카나 온천 2박</span>
+    <span class="chip">피렌체 4박</span>
+    <span class="chip">숙소 4곳, 이동 3번</span>
+    <span class="chip">나폴리는 당일치기</span>
+  </div>
+</body>
+</html>
